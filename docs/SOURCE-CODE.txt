@@ -1,0 +1,98 @@
+Stackcroft Video Captions — source and build information (0.7.45)
+
+FIRST-PARTY CODE
+The shipped assets/studio.js, assets/caption-engine.js, assets/asr-worker.js
+assets/video-compatibility.mjs and assets/studio.css are the actual editable Free source files. No first-party
+minifier, compiler or bundler is required. Edit directly; reload the browser.
+PHP entry point and templates are editable source too.
+
+TRANSFORMERS.JS AND WEBASSEMBLY
+Transformers.js 3.8.1 upstream source and build scripts:
+https://github.com/huggingface/transformers.js/tree/3.8.1
+https://registry.npmjs.org/@huggingface/transformers/-/transformers-3.8.1.tgz
+Upstream build: check out tag 3.8.1, use the upstream lockfile and run npm ci
+and npm run build according to its package.json. Use the browser bundle and
+its corresponding ONNX Runtime artifacts; do not mix runtime versions.
+The shipped bundle predates this review update and has a local path patch.
+In src/backends/onnx.js (see embedded source in transformers.js.map), replace
+its default CDN wasmPaths assignment with:
+    ONNX_ENV.wasm.wasmPaths = new URL('./', import.meta.url).href;
+The generated browser file is shipped as transformers.js. The source map
+contains original upstream source entries; mapping positions for the edited
+assignment may be stale. The worker also explicitly sets wasmPaths to the
+local plugin directory and selects device: 'wasm'.
+
+ONNX Runtime Web exact version: 1.22.0-dev.20250409-89f8206ba4.
+Original Microsoft repository currently returns HTTP 404.
+Exact upstream revision: 89f8206ba4f1c22c39e0297fb55272e8ce8cd7d0.
+Independent revision reference: https://bugzilla.mozilla.org/show_bug.cgi?id=2039901
+Independent record of the exact revision source-fetch failure:
+https://bugzilla.mozilla.org/show_bug.cgi?id=2096201
+See WASM-REVIEW.txt for necessity, call paths and remaining review questions.
+Related public source distribution: https://packages.debian.org/source/stable/onnxruntime
+Debian stable contains 1.21.0, not the exact Web revision above.
+The exact native source tree has not yet been independently retrieved.
+The published npm package and build documentation are not substitutes for that tree.
+Official Web build instructions: https://onnxruntime.ai/docs/build/web.html
+Exact package:
+https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0-dev.20250409-89f8206ba4.tgz
+The browser bundle imports ort-wasm-simd-threaded.jsep.wasm by filename;
+its matching .mjs loader and .wasm binary are required by this build.
+The file is a compiled browser inference runtime, not a model or installer.
+It is served from the WordPress origin and runs in the browser worker.
+No additional executable runtime is fetched from an external CDN.
+The model weights/configuration are separately downloaded from Hugging Face
+at the user's request, as described in the external services section.
+ONNX Runtime Common embedded version: 1.21.0; see the related Debian source distribution above and the source map.
+The official upstream lockfile is available at:
+https://github.com/huggingface/transformers.js/blob/3.8.1/package-lock.json
+See UPSTREAM-LOCK-EXCERPT.json for pinned package URLs and SHA-512 integrity.
+See THIRD-PARTY.txt for license/provenance inventory and verification notes.
+
+HEVC LOCAL SOFTWARE DECODER
+The 0.7.38 base includes @hevcjs/core 1.9.1 and @hevcjs/mediabunny-plugin 0.1.4.
+Source and build instructions: https://github.com/lid-labs/hevc.js/
+Exact published npm archives:
+https://registry.npmjs.org/@hevcjs/core/-/core-1.9.1.tgz
+https://registry.npmjs.org/@hevcjs/mediabunny-plugin/-/mediabunny-plugin-0.1.4.tgz
+The upstream C++ decoder is built using the project's documented pnpm build:wasm
+command and Emscripten; see the upstream repository and the retained package
+metadata for JS/TS build commands. The local hevc-decode.js and hevc-decode.wasm match the supplied original
+@hevcjs/core 1.9.1 npm archive byte-for-byte (wasm/ directory).
+The exact native source commit and reproducible build still require verification. Retained source maps
+contain original JS/TS sources where provided. Local adaptations use the
+bundled Mediabunny module and local decoder-entry.js in index.js; paths to
+hevc-decode.js and the matching .wasm are resolved locally by the decoder.
+The plugin imports this fallback from assets/video-compatibility.mjs only
+when an HEVC source cannot be decoded or played natively. This runtime is
+not a standalone executable or installer; it runs in the browser.
+Original MIT notices and package metadata are retained. Patent obligations
+and exact compiled source/notice correspondence remain release checks.
+
+OTHER SOURCE
+Mediabunny 1.65.2: https://github.com/Vanilagy/mediabunny
+The original editable TypeScript is bundled under assets/vendor/mediabunny/source/.
+Freemius SDK 2.13.5: https://github.com/Freemius/wordpress-sdk
+The existing vendor/freemius distribution is retained unchanged.
+
+RELEASE VERIFICATION
+The lockfile excerpt records the upstream resolutions; it is not proof
+that the shipped binary matches the upstream archive byte-for-byte.
+Obtain and compare the exact ONNX Runtime package and its original notices,
+and verify the HEVC source release and notices before public distribution.
+
+SHA-256 (local shipped dependency files):
+bb1684339a4bac970b81ea141a0e8af8eeb2ab9431506c51f2a2db881d7b6c9a  assets/vendor/hevcjs/chunk-M6WO4WIK.js
+5a1a5818ae5f3ce44654e9c305576b72a2d692d1d985820492054ee869a9eba4  assets/vendor/hevcjs/chunk-M6WO4WIK.js.map
+623f08309f0f4a84da45aefc6ef960e351de8f97bb5901fdc9128a1c9d9b41e7  assets/vendor/hevcjs/decode-worker.js
+38b685f018f49cb0a042fdcaa9ecce7250098e75b2b02bfe4d803e6392161ce3  assets/vendor/hevcjs/decode-worker.js.map
+52bc46311a54b7dd3228f1fc1a68257bc9c818ee194c5a7bb5b085ebb5c656e8  assets/vendor/hevcjs/decoder-entry.js
+cba81f7ad4d5b1b629bf43823f1082e73a10d0c3114c937515e7f8c1047629b3  assets/vendor/hevcjs/decoder-entry.js.map
+12401d76a5063082b9fd1e87ce1069c3ac73d45c2d4e434e32499755b19a99eb  assets/vendor/hevcjs/hevc-decode.js
+450601a71473125e772f01437877eb97abcb3a55332553e205f352f500208a1d  assets/vendor/hevcjs/hevc-decode.wasm
+a71a5de1f87f217f0de3bdd3df1a6a7adeea4602c2b87d97fbe29cd9d0a06592  assets/vendor/hevcjs/index.js
+bfc586c41fff879849e1e47263bef56e79c4e58dee9cdbe271640bea95b15c29  assets/vendor/hevcjs/index.js.map
+08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9  assets/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs
+c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39  assets/vendor/transformers/ort-wasm-simd-threaded.jsep.wasm
+925ef5824028ffab328bfaec7e228f182e50bac5aa130e4f40dd947cbcf73b1f  assets/vendor/transformers/transformers.js
+1b3d1521494d421d9dce5dfc79c4e18edcf8976e5195eb3060df16da72f2de45  assets/vendor/transformers/transformers.js.map

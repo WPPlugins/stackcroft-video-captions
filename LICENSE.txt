@@ -1,0 +1,10 @@
+Stackcroft Video Captions
+Copyright (c) Stackcroft
+
+This plugin's original source code is distributed under the GNU General Public License, version 2 or later.
+You may redistribute and/or modify it under the terms of that license.
+
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+The bundled Transformers.js, ONNX Runtime and Mediabunny libraries and separately downloaded Whisper models remain governed by their respective licenses. See docs/THIRD-PARTY.txt and assets/vendor/ for source references and license information. Bundled fonts are served locally under their respective OFL licenses. The HEVC.js decoder and its wrapper retain their upstream notices.
+See also docs/EXTERNAL-CONNECTIONS.txt for runtime data transfers.

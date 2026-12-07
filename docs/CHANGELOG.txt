@@ -1,0 +1,126 @@
+Stackcroft Video Captions - historical changelog through 0.7.38
+
+== Changelog ==
+
+= 0.7.38 =
+* Modern visual identity across Free and Pro, including local gradient accents, redesigned controls and interactive Pro font tiles. Existing caption rendering and project storage unchanged.
+
+= 0.7.37 =
+* Styled the local custom font picker to match Style Studio.
+
+= 0.7.36 =
+* Reorganized Style Studio, real-frame colour previews, visual-clutter placement suggestion and original signature style gallery.
+
+= 0.7.35 =
+* Restores the 0.7.33 caption renderer and original Style Studio controls; scene matching first, optional Creator Collection.
+
+= 0.7.33 =
+* Local video thumbnails in My Projects, including existing saved projects and shared source variants.
+
+= 0.7.32 =
+* Premium workspace: dedicated audio view, named project versions, shared source media, new caption styles and stable style navigation.
+
+= 0.7.31 =
+* Scene Style: 16 local video samples, curated accent colours, perceptual hue matching and conservative contrast protection; four recommendations in Pro with font and size preserved.
+* Free retains its fixed High Contrast style and previews three locked Pro recommendations.
+
+= 0.7.30 =
+* Persistent live preview beside editor, style and export controls on desktop; word inspector directly below transcript.
+* Clearly labeled spelling suggestions in Pro.
+* Smooth estimated section progress with completed-section checkpoints and elapsed time.
+
+= 0.7.29 =
+* Pro: local Polish and US English spelling suggestions in the existing word inspector; explicit language selection required. No audio reprocessing or additional AI model.
+
+= 0.7.27 =
+* Simplify Free and Pro: remove Second Opinion section verification and additional transcript correction tools, including external AI import/export and experimental local AI worker.
+* Retain manual word editing, prior transcript recovery, all three Whisper recognition models, HEVC fallback and existing audio and caption features.
+
+= 0.7.23 =
+* Free and Pro: local HEVC software decoding fallback and H.264 conversion.
+
+= 0.7.22 =
+* Free and Pro: local import compatibility checks, cancellable conversion to H.264/AAC when the existing browser decoder supports the source, and clear errors when decoding is unavailable. No software HEVC decoder is bundled.
+* Includes recent Pro improvements: all-word Bounce, external AI correction import/export and fixed caption font size.
+
+= 0.7.21 =
+* Premium: fixed caption font size across groups, with automatic wrapping instead of per-caption shrinking.
+
+= 0.7.20 =
+* Premium: external AI transcript correction export and validated JSON import with undo; preserves word timing and styling.
+
+= 0.7.19 =
+* Premium: optional Bounce animation for all spoken words, independent of impact highlighting.
+
+= 0.7.18 =
+* Pro: measured post-limiter loudness feedback, automatic makeup gain and faster final peak recovery.
+
+= 0.7.17 =
+* Pro: Space keyboard shortcut for play/pause in Editor; preserves text entry and native control keyboard behavior.
+
+= 0.7.16 =
+* Pro: full-recording peak normalization and bounded loudness makeup gain; measured final peak and loudness shown in Editor.
+
+= 0.7.15 =
+* Pro: whole-recording loudness analysis, automatic makeup gain, normalization-only preset, and separate audio preparation before caption rendering.
+
+= 0.7.14 =
+* Pro: compact audio presets and manual controls; local AudioWorklet preview and smoothed adaptive DSP for MP4 export.
+
+= 0.7.13 =
+* Pro: move live audio controls to the right inspector, improve slider layout and guard playback transitions.
+
+= 0.7.12 =
+* Pro: live audio enhancement in Editor, saved project controls, planar audio export processing and decoder compatibility check.
+* Simplify font labels.
+
+= 0.7.11 =
+* Pro: optional local adaptive audio leveling, dynamic compression and peak limiting during MP4 export.
+* Preserve original audio export behavior when enhancement is disabled.
+
+= 0.7.10 =
+* Bundle 20 local OFL font families with Polish glyph coverage and license notices.
+* Restore local typography choices without external font requests.
+
+= 0.7.9 =
+* Remove automatic external font requests from the workspace and login screen.
+* Use device fonts and local font imports; clarify fallback behavior and privacy disclosures.
+
+= 0.7.8 =
+* Include all three local Whisper models and Ultra section verification in Free and Pro.
+* Default to Whisper Small for new sessions; retain faster alternatives.
+* Keep advanced styling in Pro and the branded Full HD export in Free.
+
+= 0.7.7 =
+* Restrict Free to High contrast and move advanced styling controls to Premium.
+* Add a prominent trial and upgrade banner with separate active-trial setup instructions.
+
+= 0.7.6 =
+* Improve scene palettes and refresh paused previews immediately.
+* Display three Free palettes and identify three additional Pro palettes.
+* Improve responsive trial and upgrade controls and workspace typography.
+* Preserve logo details in the large monochrome watermark.
+
+= 0.7.5 =
+* Add local branded MP4 export up to 1080p to Free, with a centered Caption Studio logo.
+* Add Whisper Base, dynamic caption styling and scene palettes to Free.
+* Link active trials to the Freemius account screen.
+* Keep watermark-free export, Whisper Small and advanced export quality in Premium.
+
+= 0.7.3 =
+* Complete the third-party component and external-connection documentation, including model license sources and runtime provenance.
+* Correct the privacy and first-download disclosures for model files, fonts and Freemius.
+* Retain the Free/Premium separation and Freemius upgrade flow without changes to core video processing.
+
+= 0.7.2 =
+* Place a 7-day trial action next to Pro plans and improve the Free-to-Premium activation flow.
+
+= 0.7.1 =
+* Register and enqueue workspace styles and scripts through WordPress.
+* Use native WordPress credential handling and retain nonce verification.
+* Extend route prefixes and refresh rewrite rules on upgrade.
+* Organize initial third-party documentation and update compatibility metadata.
+
+= 0.7.0 =
+* Freemius integration and separate Free and Pro assets.
+* Local transcription, browser projects and SRT/VTT export in Free.

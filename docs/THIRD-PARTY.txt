@@ -1,0 +1,101 @@
+Stackcroft Video Captions — third-party notices and source provenance
+Version 0.7.45 / updated 2026-12-04
+
+This inventory is a factual map of shipped files and externally downloaded data.
+Licenses belong to the respective copyright owners; original upstream license files are
+included when provided by the distribution archives. No dependency is relicensed by Stackcroft.
+
+SHIPPED EXECUTABLE COMPONENTS
+
+1) Freemius WordPress SDK (bundled in vendor/freemius)
+   Source: https://github.com/Freemius/wordpress-sdk
+   License: GPL-3.0 (vendor/freemius/LICENSE.txt); bundled SDK distribution retained unchanged.
+   The original Stackcroft PHP/JS code is GPL-2.0-or-later, while the combined
+   distribution is subject to GPLv3-compatible obligations from shipped dependencies.
+
+2) Transformers.js 3.8.1 (assets/vendor/transformers)
+   Source: https://github.com/huggingface/transformers.js
+   Exact npm archive: https://registry.npmjs.org/@huggingface/transformers/-/transformers-3.8.1.tgz
+   License: Apache-2.0 (assets/vendor/transformers/LICENSE).
+   Bundle: transformers.js; source map transformers.js.map with original source entries.
+   Locally modified default ONNX-WASM base path to this plugin's directory.
+   The JavaScript source map is bundled for review and recovery of embedded source.
+   Upstream source and build scripts: https://github.com/huggingface/transformers.js/tree/3.8.1. See SOURCE-CODE.txt for local adaptations.
+
+3) ONNX Runtime Web + ONNX Runtime Common (embedded by the Transformers.js build)
+   Original Microsoft repository currently unavailable (HTTP 404).
+   Source revision and alternate references: see SOURCE-CODE.txt.
+   Exact-revision upstream source-fetch failure: https://bugzilla.mozilla.org/show_bug.cgi?id=2096201
+   See WASM-REVIEW.txt for runtime necessity and unresolved source/notice verification.
+   Web build instructions: https://onnxruntime.ai/docs/build/web.html
+   Transformers.js 3.8.1 lockfile resolves ONNX Runtime Web 1.22.0-dev.20250409-89f8206ba4; ONNX Runtime Common 1.21.0 and a nested matching dev version.
+   Runtime: ort-wasm-simd-threaded.jsep.wasm + .mjs in assets/vendor/transformers.
+   ONNX Runtime Web core: MIT per upstream package metadata; original repository notice URL unavailable.
+   Exact archive: https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0-dev.20250409-89f8206ba4.tgz
+   ATTENTION: the precise release-specific third-party notice file was NOT bundled
+   with the user-provided Transformers.js archive. Verify and preserve the exact
+   notices for the binary/runtime build before WordPress.org publication.
+   Do not substitute a newer main-branch notice without checking release relevance.
+
+4) @huggingface/jinja (embedded by the Transformers.js browser bundle)
+   Source: https://github.com/huggingface/huggingface.js/tree/main/packages/jinja
+   Declared dependency: ^0.5.3; the upstream 3.8.1 lockfile resolves 0.5.3. MIT per lockfile metadata.
+   Exact package: https://registry.npmjs.org/@huggingface/jinja/-/jinja-0.5.3.tgz
+   Relevant original source text exists in the bundled Transformers.js source map.
+   The original standalone license file and byte-for-byte upstream package
+   correspondence have not been independently verified.
+
+5) Mediabunny 1.65.2 (assets/vendor/mediabunny)
+   Source: https://github.com/Vanilagy/mediabunny
+   Exact npm archive: https://registry.npmjs.org/mediabunny/-/mediabunny-1.65.2.tgz
+   License: MPL-2.0 (assets/vendor/mediabunny/LICENSE).
+   Original TypeScript source in assets/vendor/mediabunny/source/.
+   The distributed ESM bundle is included unchanged.
+   MPL-2.0 file-level conditions continue to apply to those files; retained original source.
+
+MODEL DATA (not part of the plugin ZIP)
+   Xenova/whisper-tiny — https://huggingface.co/Xenova/whisper-tiny — Apache-2.0
+   Xenova/whisper-base — https://huggingface.co/Xenova/whisper-base — Apache-2.0
+   Xenova/whisper-small — https://huggingface.co/Xenova/whisper-small — Apache-2.0
+   Model pages mark the repositories Apache-2.0 as of 2026-11-22.
+   Specific model revisions are selected by the upstream runtime unless pinned
+   and are NOT fixed by the current plugin. Verify the specific revision downloaded
+   and its included files' rights prior to a commercial public release.
+   No model is bundled; remote model data is fetched when requested by the user.
+
+TYPOGRAPHY
+   20 OFL-1.1 font families are bundled locally, sourced from the supplied Google Fonts archive (https://github.com/google/fonts/tree/main/ofl). No remote font requests. Per-family copyright and license notices are retained.
+   Inter: inter/Inter-opsz,wght.ttf -> assets/fonts/inter/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Inter.
+   Montserrat: montserrat/Montserrat-wght.ttf -> assets/fonts/montserrat/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Montserrat.
+   Poppins: poppins/Poppins-ExtraBold.ttf -> assets/fonts/poppins/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Poppins.
+   Anton: anton/Anton-Regular.ttf -> assets/fonts/anton/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Anton.
+   Bebas Neue: bebasneue/BebasNeue-Regular.ttf -> assets/fonts/bebasneue/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Bebas Neue.
+   Oswald: oswald/Oswald-wght.ttf -> assets/fonts/oswald/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Oswald.
+   DM Sans: dmsans/DMSans-opsz,wght.ttf -> assets/fonts/dmsans/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC DM Sans.
+   Space Grotesk: spacegrotesk/SpaceGrotesk-wght.ttf -> assets/fonts/spacegrotesk/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Space Grotesk.
+   Rubik: rubik/Rubik-wght.ttf -> assets/fonts/rubik/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Rubik.
+   Archivo Black: archivoblack/ArchivoBlack-Regular.ttf -> assets/fonts/archivoblack/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Archivo Black.
+   Outfit: outfit/Outfit-wght.ttf -> assets/fonts/outfit/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Outfit.
+   Manrope: manrope/Manrope-wght.ttf -> assets/fonts/manrope/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Manrope.
+   Sora: sora/Sora-wght.ttf -> assets/fonts/sora/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Sora.
+   Raleway: raleway/Raleway-wght.ttf -> assets/fonts/raleway/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Raleway.
+   Nunito Sans: nunitosans/NunitoSans-YTLC,opsz,wdth,wght.ttf -> assets/fonts/nunitosans/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Nunito Sans.
+   Work Sans: worksans/WorkSans-wght.ttf -> assets/fonts/worksans/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Work Sans.
+   Teko: teko/Teko-wght.ttf -> assets/fonts/teko/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Teko.
+   Roboto Condensed: robotocondensed/RobotoCondensed-wght.ttf -> assets/fonts/robotocondensed/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Roboto Condensed.
+   Libre Franklin: librefranklin/LibreFranklin-wght.ttf -> assets/fonts/librefranklin/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Libre Franklin.
+   Barlow Condensed: barlowcondensed/BarlowCondensed-ExtraBold.ttf -> assets/fonts/barlowcondensed/caption.woff2; OFL-1.1 notice in same directory. Full glyph repertoire retained; variable axes instantiated for caption weight except Inter weight range. Internal family renamed SCVC Barlow Condensed.
+
+IMPORTANT LICENSE INTERPRETATION
+   This file does not claim that the notice inventory for the WASM binary or the
+   exact bundled Jinja release is complete. These remain release-verification
+   tasks and must be resolved before submitting this project to WordPress.org.
+   See https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/.
+
+HEVC software decoder (local import fallback)
+   @hevcjs/mediabunny-plugin 0.1.4 and @hevcjs/core 1.9.1, MIT per supplied packages.
+   Source: https://github.com/lid-labs/hevc.js/
+   Original notices, package metadata, source maps and runtime files retained in assets/vendor/hevcjs.
+   Binary and JS loader match the supplied core 1.9.1 archive byte-for-byte.
+   Plugin import specifiers adapted to the local Mediabunny 1.65.2 module and local decoder entry.
+   HEVC/H.264 patent obligations and complete WASM source provenance require separate review before public distribution.

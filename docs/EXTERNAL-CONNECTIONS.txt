@@ -1,0 +1,39 @@
+Stackcroft Video Captions 0.7.45 — external connections and user data
+
+Local media processing: Video bytes and extracted audio remain in the browser
+for the transcribe/preview/caption workflow. Projects and imported media are
+stored in browser IndexedDB on the WordPress site origin; no remote project sync.
+User media is not uploaded by the application transcription implementation.
+Pro Smart Audio Enhancement processes decoded audio locally during MP4 export;
+no additional external service or network request is required.
+
+1. Typography — no remote font requests.
+   Bundled OFL fonts, installed device fonts and user-selected local font files (Pro) are used.
+   Unavailable device fonts fall back to system fonts.
+
+2. Hugging Face Model Hub — huggingface.co; model download delivery may use
+   associated content hosts/CDNs.
+   Trigger: user chooses a model and starts Transcribe with local AI.
+   Free and Pro: Xenova/whisper-tiny, Xenova/whisper-base and Xenova/whisper-small.
+   Purpose: model weights/config/tokenizers/ONNX graphs cached by the browser.
+   Data: requested model resources, IP/user-agent/network metadata.
+   No uploaded original audio or video from the application pipeline.
+   Terms: https://huggingface.co/terms-of-service
+   Privacy: https://huggingface.co/privacy
+
+3. Freemius — SDK endpoints managed by the bundled SDK.
+   Trigger: opt-in/account connection and relevant license, trial, purchase,
+   updates and SDK flows. SDK behavior and consent are managed by Freemius.
+   Possible data: installation, site identity, plugin and account/license metadata.
+   Terms: https://freemius.com/terms/
+   Privacy: https://freemius.com/privacy/
+
+No third-party JavaScript or WASM is fetched from a remote CDN by the application's entrypoints.
+The media decoder and transcription runtime are served from /assets/vendor/
+on the WordPress website. Source bundles can contain URLs as data/comment examples;
+that alone does not mean a runtime request is made.
+
+Limitations: a static audit cannot prove absence of SDK network traffic or
+browser requests in all runtime branches. For a final review, use the browser
+Network panel on a fresh session (login, transcribe, export, trial) to record
+actual requests, destinations, payload types and consent state.

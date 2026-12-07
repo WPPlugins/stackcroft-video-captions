@@ -1,0 +1,53 @@
+WEBASSEMBLY COMPONENTS — REVIEWER TECHNICAL NOTES (0.7.45)
+
+Both .wasm files are intentional, functional runtime dependencies shipped locally
+in the Free and Pro editions. Neither is a server executable, installer, model
+weight file or unused build artifact. There are exactly two .wasm files in the
+MASTER distribution. They are not downloaded as executable code from a CDN.
+
+1. ONNX Runtime Web: assets/vendor/transformers/ort-wasm-simd-threaded.jsep.wasm
+   Purpose: CPU inference for local Whisper speech recognition. The entrypoint
+   assets/asr-worker.js (Free) imports the local Transformers.js bundle, sets
+   env.backends.onnx.wasm.wasmPaths to the local library directory, and creates
+   the automatic-speech-recognition pipeline with device: 'wasm'. The paired
+   .mjs loader and .wasm binary must remain together. Removing the binary
+   disables this implementation of local AI transcription; manual captions can
+   still be edited. Video/audio is processed in the browser, not sent to an
+   inference service. Model data downloads are documented separately.
+   Exact upstream package resolution: 1.22.0-dev.20250409-89f8206ba4.
+   Native source revision: 89f8206ba4f1c22c39e0297fb55272e8ce8cd7d0.
+   Upstream package URL and integrity: UPSTREAM-LOCK-EXCERPT.json.
+   Build information and source limitations: SOURCE-CODE.txt.
+   Independent documentation of the upstream source-fetch failure for this
+   very revision: https://bugzilla.mozilla.org/show_bug.cgi?id=2096201
+   Independent revision identification: https://bugzilla.mozilla.org/show_bug.cgi?id=2039901
+   The original repository is unavailable. These references explain the issue;
+   they are NOT substitutes for the matching native source tree. That tree and
+   the exact runtime third-party notices remain unverified. We request review
+   team guidance on acceptable source availability rather than claiming that
+   this documentation alone satisfies the human-readable source requirement.
+
+2. HEVC.js: assets/vendor/hevcjs/hevc-decode.wasm
+   Purpose: software decoding of H.265/HEVC input when native browser decoding
+   or playback is unavailable. In assets/video-compatibility.mjs, the
+   prepareCompatibleVideo function checks track.getCodec(), track.canDecode()
+   and playback compatibility. For an unsupported HEVC input, it imports
+   ./vendor/hevcjs/index.js and registers the custom decoder with the bundled
+   worker. The decoder uses the local hevc-decode.js and .wasm. Mediabunny then
+   converts the video to H.264/AAC using available browser encoders. Removing
+   the binary breaks this fallback; natively supported videos do not need it.
+   Upstream project (source and build instructions): https://github.com/lid-labs/hevc.js/
+   Published core package: @hevcjs/core 1.9.1.
+   Integration package: @hevcjs/mediabunny-plugin 0.1.4.
+   The local decoder binary and JS loader were compared byte-for-byte with the
+   wasm/ files in the supplied original @hevcjs/core 1.9.1 npm archive and match.
+   SHA-256 values and exact package URLs are in SOURCE-CODE.txt. This confirms
+   correspondence to the supplied release archive, not a reproducible native
+   source build or independent registry integrity verification. The exact
+   native source commit and patent/third-party notice review remain open.
+
+Verification performed for this update: static call-path inspection, local
+HEVC archive comparison, binary SHA-256 checks. No runtime code changed other
+than the plugin version metadata. A clean WordPress installation with WP_DEBUG,
+Plugin Check and actual transcription/import tests remain to be performed by
+the release operator before resubmission. This file is not an approval claim.
